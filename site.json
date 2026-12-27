@@ -1,10 +1,18 @@
 {
-  "name": "pisici-rusia",
+  "name": "Cendre de Roses",
   "domain": null,
-  "style": "solstitiu",
   "lang": "ro",
-  "font": "Italiana",
-  "weight": 400,
-  "pages": {},
-  "pagesUrl": "https://davidparaschiv.github.io/pisici-rusia/"
+  "style": "cendre-2026",
+  "pagesUrl": "https://davidparaschiv.github.io/pisici-rusia/",
+  "image": "coperta.webp",
+  "pages": {
+    "index.html": {"label":"Acasă","title":"Felisa Cendre de Roses · Albastră de Rusia, București","description":"Descoperă Albastra de Rusia la Cendre de Roses, în București. Povestea Aidei Preda, fotografii din felisă și informații despre pui."},
+    "felisa/index.html": {"label":"Felisa","description":"Aida Preda povestește cum a ajuns Faust în familie, ce înseamnă Cendre de Roses și cum trăiesc pisicile în casa ei.","image":"faust.jpg"},
+    "rasa/index.html": {"label":"Rasa","description":"Portretul Albastrei de Rusia, de la ochii verzi și mersul agil la temperament, origini și standardul FIFe descris de felisa Cendre de Roses.","image":"djina.jpg"},
+    "pisici/index.html": {"label":"Pisicile noastre","description":"Femelele, motanii și pisicile retrase din programul de reproducție al felisei Cendre de Roses, în portretele Aidei Preda.","image":"zozefina.jpg"},
+    "pui/index.html": {"label":"Pui","description":"Preînscrieri, vârsta de plecare, pedigree, documente și condițiile de preluare pentru puii de Albastră de Rusia.","image":"primii-pasi.jpg"},
+    "galerie/index.html": {"label":"Galerie","description":"Fotografii din albumul Cendre de Roses cu pui, pisici adulte și momente de la expoziții.","image":"frati.jpg"},
+    "expozitii/index.html": {"label":"Expoziții","description":"Rezultatele felisei la expoziția de toamnă FIFe din 3 și 4 octombrie 2009, la Sala Palatului din București.","image":"expozitie.jpg"},
+    "contact/index.html": {"label":"Contact","description":"Telefonul și adresa de e-mail ale Aidei Preda de la Felisa Cendre de Roses, București, România."}
+  }
 }

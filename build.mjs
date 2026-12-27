@@ -41,7 +41,13 @@ function render(site, file, source, assets) {
   const root = '../'.repeat(file.split('/').length-1) || './'
   const url = site.baseUrl + encodePath(file.replace(/(^|\/)index\.html$/, '$1'))
   const meta = site.pages?.[file] || {}
-  const body = source.replaceAll('{{name}}', ()=>escape(site.name))
+  const navigation = Object.entries(site.pages).map(([target, page]) => {
+    const current = target === file ? ' aria-current="page"' : ''
+    return `<a href="${root}${target}"${current}>${escape(page.label)}</a>`
+  }).join('\n')
+  const body = site.layout.replace('{{content}}', () => source)
+    .replaceAll('{{navigation}}', () => navigation)
+    .replaceAll('{{name}}', ()=>escape(site.name))
     .replaceAll('{{domain}}', escape(site.domain ?? site.baseUrl.slice('https://'.length))).replaceAll('{{root}}', root)
   const heading = elementText(body, 'h1')
   if (!heading) throw Error('Lipsește h1 în ' + file)
@@ -64,6 +70,7 @@ function render(site, file, source, assets) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${e(title)}</title>
+  <link rel="icon" href="${root}assets/semn.svg">
   <meta name="description" content="${e(desc)}">
   <meta name="robots" content="${meta.index === false ? 'noindex' : 'index'},follow">
   <link rel="canonical" href="${url}">
@@ -91,6 +98,7 @@ ${body.trim()}
 
 export function build(dir) {
   const site = JSON.parse(read(path.join(dir,'site.json')))
+  site.layout = read(path.join(dir,'src/layout.html'))
   if (site.domain) {
     site.domain = domainOf(site.domain)
     site.baseUrl = 'https://' + site.domain + '/'
