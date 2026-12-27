@@ -1,0 +1,50 @@
+:root {
+  --paper: #160f10;
+  --ink: #ffe8cb;
+  --display: "Italiana", Didot, Georgia, serif;
+  --weight: 400;
+  --size: clamp(2rem, 9.83vw, 10rem);
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,sans-serif }
+h1,p { margin:0 }
+h1 { font-family:var(--display); font-weight:var(--weight); font-size:var(--size); letter-spacing:-.045em; overflow-wrap:anywhere; line-height:1; text-wrap:balance }
+.cover { isolation:isolate; display:grid; position:relative; min-height:100vh; min-height:100svh; align-content:center; padding:clamp(22px,6vw,90px); overflow:hidden }
+.cover > * { min-width:0 }
+.art { width:100%; display:block; overflow:visible }
+.art g[data-enter], .astral [data-depth] { transform-box:fill-box; transform-origin:center }
+.address { font:500 clamp(11px,2.9vw,15px)/1.4 system-ui,sans-serif; letter-spacing:.13em; overflow-wrap:anywhere }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
+}
+
+
+/* O singură mișcare de accent, cu o stare finală statică. */
+@media (prefers-reduced-motion:no-preference) {
+  .solstitiu [data-depth] circle:last-child { animation:eclipse 3.8s ease-out }
+  .tipar [data-depth] rect { animation:print 1.6s ease-out backwards }
+  .herbar [data-depth] path { animation:leaf 2s .35s ease-out backwards; transform-box:fill-box; transform-origin:bottom left }
+  .ecou path { animation:wave 3.5s cubic-bezier(.15,.55,.3,1) }
+  .arc [data-depth] path { animation:arch 2.4s ease-out }
+  .lut path[stroke] { animation:draw 2s .6s ease-out backwards }
+  .sprint path { animation:race 1.4s ease-out backwards }
+  .atlas path:last-of-type { animation:draw 2.7s ease-out }
+  .matase path { animation:fold 3s ease-in-out }
+  .astral [data-depth] { animation:orbit 4.5s cubic-bezier(.2,.7,.25,1) }
+  .art :is(path,rect):nth-child(3n) { animation-delay:.18s }
+  .art :is(path,rect):nth-child(3n + 1) { animation-delay:.32s }
+}
+@keyframes eclipse { from { translate:-64px -40px } }
+@keyframes print { from { opacity:0 } }
+@keyframes leaf { from { scale:.15 .3 } }
+@keyframes wave { 0% { translate:-35% 12% } 60% { translate:8% -4% } }
+@keyframes arch { from { translate:24% 0 } }
+@keyframes draw { from { stroke-dasharray:900; stroke-dashoffset:900 } to { stroke-dasharray:900; stroke-dashoffset:0 } }
+@keyframes race { from { translate:0 -115% } }
+@keyframes fold { 0% { translate:22% 0 } 55% { translate:-6% 0 } }
+@keyframes orbit { from { rotate:-110deg } }
+
+.cover { text-align:center; justify-items:center; align-content:space-between; gap:3svh }
+.art { align-self:center; width:min(92vw,53svh); margin-bottom:-5svh }
+h1 { margin-bottom:5svh; letter-spacing:.01em }
+.address { text-transform:uppercase; letter-spacing:.28em }
